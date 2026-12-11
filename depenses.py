@@ -7,6 +7,7 @@ def numero_produit(depenses):
 
 def ajouter_depenses(depenses, montant, categorie, date, description):
     depense = {
+        "numero": numero_produit(depenses),
         "montant": montant,
         "categorie": categorie,
         "date": date,

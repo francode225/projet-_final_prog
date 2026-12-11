@@ -1,16 +1,16 @@
-# This is a sample Python script.
+from utilisateur import saisir_utilisateur, afficher_utilisateur, modifer_utilisateur
+import depenses as dep
 
-# Press ⌥⇧R to execute it or replace it with your code.
-# Press Double ⇧ to search everywhere for classes, files, tool windows, actions, and settings.
+# utilisateur = {}
+# saisir_utilisateur(utilisateur)
+# afficher_utilisateur(utilisateur)
+# modifer_utilisateur(utilisateur)
+# afficher_utilisateur(utilisateur)
 
-
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press ⌃' to toggle the breakpoint.
-
-
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
-
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+liste = []
+dep.ajouter_depenses(liste, 45.50, "Transport", "2026-12-01", "Essence")
+dep.ajouter_depenses(liste, 120.00, "alimentation", "2026-12-02", "Épicerie")
+dep.ajouter_depenses(liste, 15.25, "Transport", "2026-12-05", "Autobus")
+dep.afficher_depenses(liste)
+print(dep.total_depenses(liste))          # 180.75
+print(dep.total_par_categorie(liste))
