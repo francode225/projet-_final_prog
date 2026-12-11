@@ -54,7 +54,7 @@ def afficher_depenses(depenses):
         print(f"{depense['numero']:>3}  {depense['date']:<10}  {depense['categorie']:<15}  "
               f"{depense['montant']:>8.2f} $  {depense['description']}")
 
-
+# Filtres
 def filtre_par_periode(depenses, debut, fin):
     resultat = []
     for depense in depenses:
@@ -75,6 +75,34 @@ def filtre_par_montant(depenses, minimum, maximum):
         if minimum <= depense["montant"] <= maximum:
             resultat.append(depense)
     return resultat
+
+#Statistiques
+def total_depenses(depenses):
+    total = 0
+    for depense in depenses:
+        total += depense["montant"]
+    return round(total, 2)
+
+def depense_moyenne(depenses):
+    if not depenses:
+        return 0
+    return round(total_depenses(depenses) / len(depenses), 2)
+
+def depense_max(depenses):
+    if not depenses:
+        return None
+    maximum = depenses[0]
+    for depense in depenses:
+        if depense["montant"] > maximum["montant"]:
+            maximum = depense
+    return maximum
+
+def total_par_categorie(depenses):
+    totaux = {}
+    for depense in depenses:
+        categorie = depense["categorie"]
+        totaux[categorie] = round(totaux.get(categorie, 0) + depense["montant"], 2)
+    return totaux
 
 # print(f"{'N°':<10} {'Date°':<15} {'categorie':<10} {'Montant':>10} {'Description':>15}")
 # print("-" * 60)
