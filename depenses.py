@@ -1,0 +1,83 @@
+def numero_produit(depenses):
+    plus_grand=0
+    for depense in depenses:
+        if depense["numero"] > plus_grand :
+            plus_grand = depense["numero"]
+    return plus_grand+1
+
+def ajouter_depenses(depenses, montant, categorie, date, description):
+    depense = {
+        "montant": montant,
+        "categorie": categorie,
+        "date": date,
+        "description": description
+    }
+    depenses.append(depense)
+    return depenses
+
+def rechercher_depenses(depenses, numero_depense):
+    for i in range(len(depenses)):
+        if depenses[i]["numero"] == numero_depense:
+            return i
+    return -1
+
+def supprimer_depenses(depenses, numero_depense):
+    indice = rechercher_depenses(depenses, numero_depense)
+    if indice == -1:
+        return False
+    del depenses[indice]
+    return True
+
+def modifier_depenses(depenses, numero_depense, montant, categorie, date, description):
+    indice = rechercher_depenses(depenses, numero_depense)
+    if indice == -1:
+        return False
+    depense = depenses[indice]
+    if montant is not None:
+        depense["montant"] = montant
+    if categorie is not None:
+        depense["categorie"] = categorie.strip().capitalize()
+    if date is not None:
+        depense["date"] = date
+    if description is not None:
+        depense["description"] = description
+    return True
+
+def afficher_depenses(depenses):
+    if not depenses:
+        print("Aucune depense")
+        return False
+    print(f"{'N°':<10} {'Date°':<15} {'categorie':<10} {'Montant':>10} {'Description':>15}")
+    print("-" * 60)
+
+    for depense in depenses:
+        print(f"{depense['numero']:>3}  {depense['date']:<10}  {depense['categorie']:<15}  "
+              f"{depense['montant']:>8.2f} $  {depense['description']}")
+
+
+def filtre_par_periode(depenses, debut, fin):
+    resultat = []
+    for depense in depenses:
+        if debut <= depense["date"] <= fin:
+            resultat.append(depense)
+    return resultat
+
+def filtre_par_categorie(depenses, categorie):
+    resultat = []
+    for depense in depenses:
+        if depense["categorie"].lower() == categorie.lower().strip():
+            resultat.append(depense)
+    return resultat
+
+def filtre_par_montant(depenses, minimum, maximum):
+    resultat = []
+    for depense in depenses:
+        if minimum <= depense["montant"] <= maximum:
+            resultat.append(depense)
+    return resultat
+
+# print(f"{'N°':<10} {'Date°':<15} {'categorie':<10} {'Montant':>10} {'Description':>15}")
+# print("-" * 60)
+#
+# print(f"{'1234':3}  {'20-13-2026':<10}  {'Cat1':>15}  "
+#         f"{15000:>8.2f} $  {'description':<15}")
