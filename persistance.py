@@ -7,8 +7,13 @@ def lire_fichier(fichier):
     try:
         with open(fichier, "r", encoding="utf-8") as f:
             contenu = json.load(f)
-    except FileNotFoundError:
+    except FileNotFoundError :
         return {}
+    except json.decoder.JSONDecodeError:
+        print("Le fichier a un probleme")
+        return {}
+
+    return contenu
     if not isinstance(contenu, dict):
         return {}
     return contenu

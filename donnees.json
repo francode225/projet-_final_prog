@@ -12,6 +12,13 @@
             "categorie": "FOOD",
             "date": "2026-12-12",
             "description": "ACHAT DE LA NOURRITURE"
+        },
+        {
+            "numero": 2,
+            "montant": 90.0,
+            "categorie": "carbuant",
+            "date": "2025-12-13",
+            "description": "de"
         }
     ]
 }

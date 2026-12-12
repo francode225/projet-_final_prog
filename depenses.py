@@ -9,7 +9,7 @@ def ajouter_depenses(depenses, montant, categorie, date, description):
     depense = {
         "numero": numero_produit(depenses),
         "montant": montant,
-        "categorie": categorie,
+        "categorie": categorie.strip().capitalize(),
         "date": date,
         "description": description
     }
@@ -29,7 +29,7 @@ def supprimer_depenses(depenses, numero_depense):
     del depenses[indice]
     return True
 
-def modifier_depenses(depenses, numero_depense, montant, categorie, date, description):
+def modifier_depenses(depenses, numero_depense, montant=None, categorie=None, date=None, description=None):
     indice = rechercher_depenses(depenses, numero_depense)
     if indice == -1:
         return False
