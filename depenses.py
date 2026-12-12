@@ -14,7 +14,7 @@ def ajouter_depenses(depenses, montant, categorie, date, description):
         "description": description
     }
     depenses.append(depense)
-    return depenses
+    return depense
 
 def rechercher_depenses(depenses, numero_depense):
     for i in range(len(depenses)):

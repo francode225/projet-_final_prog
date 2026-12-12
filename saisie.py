@@ -1,3 +1,4 @@
+import math
 from datetime import date
 
 def lire_texte(message, texte_par_defaut=None):
@@ -23,7 +24,26 @@ def lire_entier(message, minimum, maximum, entier_par_defaut=None):
             else:
                 return valeur
 
-def lire_dater(message, date_par_defaut=None):
+def lire_montant(message, defaut=None):
+    while True:
+        saisie = input(message).strip().replace(",", ".")
+        if saisie == "" and defaut is not None:
+            return defaut
+
+        try:
+            montant = float(saisie)
+        except :
+            print("Erreur : entrez un nombre")
+            continue
+        if montant <= 0:
+            print("Erreur : le montant doit être positif.")
+        else:
+            return round(montant, 2)
+
+
+# print(lire_montant("Entrez le montant"))
+
+def lire_date(message, date_par_defaut=None):
     while True:
         saisie = input(message).strip()
         if saisie == "" and date_par_defaut is not None:
