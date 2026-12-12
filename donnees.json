@@ -1,0 +1,17 @@
+{
+    "utilisateur": {
+        "prenom": "FRANCOIS DE SALES GNENEMAN",
+        "nom": "YEO",
+        "age": 22,
+        "courriel": "yeofrancois@gmail.com"
+    },
+    "depenses": [
+        {
+            "numero": 1,
+            "montant": 500.0,
+            "categorie": "FOOD",
+            "date": "2026-12-12",
+            "description": "ACHAT DE LA NOURRITURE"
+        }
+    ]
+}

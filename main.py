@@ -1,6 +1,6 @@
+import persistance
 import utilisateur as user
 import depenses as dep
-#import persistance
 from saisie import lire_texte, lire_entier, lire_montant, lire_date
 
 # utilisateur = {}
@@ -142,9 +142,15 @@ def action_statistiques(liste):
     for categorie, total in dep.total_par_categorie(liste).items():
         print(f"  - {categorie:<15} {total:>9.2f} $")
 
+def sauvegarder(utilisateur, liste):
+    persistance.sauvegarder_utilisateur(utilisateur)
+    persistance.sauvegarder_depenses(liste)
+    print("Données sauvegardée dans", persistance.FICHIER)
+
 def main():
-    utilisateur = {}
-    liste = []
+    utilisateur = persistance.charger_utilisateur()
+    liste = persistance.charger_depenses()
+    print(f"{len(liste)} dépense(s) chargée(s).")
 
     choix = ""
     while choix != "0":
@@ -167,8 +173,9 @@ def main():
         elif choix == "8":
             action_statistiques(liste)
         elif choix == "9":
-            print("Sauvegarde : à venir (étape 4).")
+            sauvegarder(utilisateur, liste)
         elif choix == "0":
+            sauvegarder(utilisateur, liste)
             print("Au revoir !")
         else:
             print("Choix invalide : entrez un chiffre de 0 à 9.")
@@ -176,3 +183,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
