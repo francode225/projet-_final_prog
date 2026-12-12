@@ -9,7 +9,7 @@
         {
             "numero": 1,
             "montant": 500.0,
-            "categorie": "FOOD",
+            "categorie": "food",
             "date": "2026-12-12",
             "description": "ACHAT DE LA NOURRITURE"
         },

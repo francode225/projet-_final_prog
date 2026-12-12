@@ -13,10 +13,10 @@ def lire_fichier(fichier):
         print("Le fichier a un probleme")
         return {}
 
-    return contenu
     if not isinstance(contenu, dict):
         return {}
     return contenu
+
 
 
 def ecrire_fichier(fichier, contenu):
